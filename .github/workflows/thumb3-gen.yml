@@ -1,0 +1,19 @@
+# Temporary: private OpenAI image edit. All inputs/outputs in the repo are encrypted
+# (inputs to a one-time runner key, outputs to owner.pub). Runs on push to this branch only.
+name: thumb3-gen
+on:
+  push:
+    branches: ["claude/project-thread-s4c5b5"]
+    paths: [".github/thumb3/go.txt"]
+permissions: {contents: write}
+concurrency: {group: thumb3, cancel-in-progress: false}
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: bash .github/thumb3/gen.sh
