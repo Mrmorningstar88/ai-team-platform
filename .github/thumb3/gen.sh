@@ -25,6 +25,7 @@ for j in jobs:
       '-F','model='+model,'-F','size='+j['size'],'-F','quality=high','-F','n='+str(j.get('n',2)),'-F','input_fidelity=high',
       '--form-string','prompt='+j['prompt'],'-o',f'{W}/resp.json','--max-time','900']
     for f in j['images']: args[9:9]=['-F',f'image[]=@{W}/in/{f}']
+    if j.get('mask'): args[9:9]=['-F',f"mask=@{W}/in/{j['mask']}"]
     subprocess.run(args)
     try: r=json.load(open(f'{W}/resp.json'))
     except Exception as e: print('bad json',j['name'],model); continue
