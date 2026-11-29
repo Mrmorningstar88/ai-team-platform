@@ -10,9 +10,10 @@ python3 - "$W" "$D/prompts.json" <<'PY'
 import json,subprocess,sys,os,time
 W,P=sys.argv[1],sys.argv[2]; jobs=json.load(open(P)); K=os.environ['OPENAI_API_KEY']
 def api(*a):
-  r=subprocess.run(['curl','-s','-H','Authorization: Bearer '+K,*a],capture_output=True,text=True).stdout
-  try: return json.loads(r)
-  except Exception: return {'raw':r[:300]}
+  p=subprocess.run(['curl','-sS','-w','\nHTTP%{http_code}','-H','Authorization: Bearer '+K,*a],capture_output=True,text=True)
+  r=p.stdout; body,_,code=r.rpartition('\nHTTP')
+  try: return json.loads(body)
+  except Exception: return {'raw':body[:300],'code':code,'err':p.stderr[:300]}
 ids={}
 for j in jobs:
   for model in [j.get('model','sora-2-pro'),'sora-2']:
