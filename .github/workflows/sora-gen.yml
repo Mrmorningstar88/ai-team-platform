@@ -1,0 +1,18 @@
+# Temporary: Sora B-roll test for the x402 video. Outputs are committed encrypted. Runs on push to this branch only.
+name: sora-gen
+on:
+  push:
+    branches: ["claude/project-thread-r1exm6"]
+    paths: [".github/sora/go.txt"]
+permissions: {contents: write}
+concurrency: {group: sora, cancel-in-progress: false}
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: bash .github/sora/gen.sh
