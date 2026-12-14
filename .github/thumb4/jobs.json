@@ -1,0 +1,14 @@
+[
+ {
+  "name": "h",
+  "size": "2048x1152",
+  "n": 2,
+  "prompt": "Wide cinematic 3D render for a premium crypto YouTube thumbnail. Absolutely no text, letters or numbers anywhere. Pure black studio background. A massive glossy gold Bitcoin coin on the right side, slightly tilted, cracking and sinking into a floor of dark glass, molten orange light (#FF6A00) leaking from the cracks. In front of it a dramatic 3D candlestick chart made of polished clear glass and glowing orange acrylic bars, falling steeply from the middle down to the lower right like a collapsing staircase, a thin glowing orange price line running through it. Cold electric-blue rim light from the left edge as the second accent; only orange and blue accents on black. Volumetric light beams, floating dust, shallow depth of field, octane render, luxurious and expensive, high contrast, ultra detailed. The upper-left 45% of the frame stays dark and empty for a headline."
+ },
+ {
+  "name": "v",
+  "size": "1152x2048",
+  "n": 1,
+  "prompt": "Tall vertical cinematic 3D render for a premium crypto Shorts cover. Absolutely no text, letters or numbers anywhere. Pure black studio background. Lower 60% of the frame: a massive glossy gold Bitcoin coin cracking and sinking into a floor of dark glass, molten orange light (#FF6A00) leaking from the cracks, and a 3D candlestick chart of polished clear glass and glowing orange acrylic bars falling steeply downward toward the coin like a collapsing staircase, thin glowing orange price line. Cold electric-blue rim light from the left as the second accent; only orange and blue accents on black. Volumetric light, floating dust, octane render, luxurious, expensive, high contrast. The top 38% of the frame stays dark and empty for a headline."
+ }
+]

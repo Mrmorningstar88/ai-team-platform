@@ -1,0 +1,32 @@
+# Temporary: text-to-image cover backgrounds with OpenAI (no personal photos). Result uploaded as an artifact.
+name: thumb4-gen
+on:
+  push:
+    branches: ["claude/project-thread-qibja0"]
+    paths: [".github/thumb4/jobs.json"]
+permissions: {contents: read}
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          [ -n "${OPENAI_API_KEY:-}" ] && echo "openai key: yes" || { echo "openai key: NO"; exit 1; }
+          mkdir -p out
+          python3 - <<'PY'
+          import json,base64,os,urllib.request
+          for j in json.load(open('.github/thumb4/jobs.json')):
+            for model in ['gpt-image-2','gpt-image-1.5','gpt-image-1']:
+              body=json.dumps({'model':model,'prompt':j['prompt'],'size':j['size'],'quality':'high','n':j.get('n',1)}).encode()
+              req=urllib.request.Request('https://api.openai.com/v1/images/generations',body,{'Authorization':'Bearer '+os.environ['OPENAI_API_KEY'],'Content-Type':'application/json'})
+              try: r=json.load(urllib.request.urlopen(req,timeout=600))
+              except urllib.error.HTTPError as e: print('fail',j['name'],model,e.code,e.read()[:300]); continue
+              for i,d in enumerate(r['data']): open(f"out/{j['name']}-{i}.png",'wb').write(base64.b64decode(d['b64_json']))
+              print('ok',j['name'],model); break
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: thumb4, path: out/, retention-days: 3}
