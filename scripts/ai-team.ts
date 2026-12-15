@@ -179,19 +179,66 @@ export async function chat(provider: Exclude<Remote, "typesafe">, prompt: string
 // try the configured model first, then newer names, skipping "does not exist".
 export const IMAGE_MODELS = ["gpt-image-2", "gpt-image-1.5", "gpt-image-1-mini", "gpt-image-1"];
 
-export async function image(prompt: string, env: Env): Promise<Buffer> {
+// A reference picture keeps renders on one design: with it, OpenAI edits from
+// that photo (images/edits) instead of drawing from text alone.
+export function checkRefUrl(raw: string | undefined): string | undefined {
+  const v = raw?.trim();
+  if (!v) return undefined;
+  let u: URL;
+  try {
+    u = new URL(v);
+  } catch {
+    throw new Error("image_url is not a valid URL");
+  }
+  if (u.protocol !== "https:") throw new Error("image_url must be https");
+  return u.toString();
+}
+
+const MAX_REF_BYTES = 20 * 1024 * 1024;
+
+async function fetchRef(url: string): Promise<Blob> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+  if (!res.ok) throw new Error(`image_url HTTP ${res.status}`);
+  const type = (res.headers.get("content-type") ?? "").split(";")[0]?.trim() ?? "";
+  if (!/^image\/(png|jpeg|webp)$/.test(type)) throw new Error(`image_url is not png/jpeg/webp (${type || "no type"})`);
+  const buf = await res.arrayBuffer();
+  if (buf.byteLength > MAX_REF_BYTES) throw new Error("image_url is over 20 MB");
+  return new Blob([buf], { type });
+}
+
+async function editCall(key: string, model: string, prompt: string, size: string, ref: Blob): Promise<any> {
+  const form = new FormData();
+  form.set("model", model);
+  form.set("prompt", prompt);
+  form.set("size", size);
+  form.append("image[]", ref, ref.type === "image/png" ? "ref.png" : ref.type === "image/webp" ? "ref.webp" : "ref.jpg");
+  const res = await fetch(`${BASE.openai}/images/edits`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}` },
+    body: form,
+    signal: AbortSignal.timeout(180_000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
+  return text ? JSON.parse(text) : {};
+}
+
+export async function image(prompt: string, env: Env, refUrl?: string): Promise<Buffer> {
   const key = keyFor("openai", env);
   if (!key) throw new Error("No key for openai");
   const preferred = env.OPENAI_IMAGE_MODEL?.trim();
   const models = preferred ? [preferred, ...IMAGE_MODELS.filter((m) => m !== preferred)] : IMAGE_MODELS;
   const size = env.OPENAI_IMAGE_SIZE?.trim() || "1536x1024";
+  const ref = refUrl ? await fetchRef(refUrl) : undefined;
   let lastError: unknown;
   for (const model of models) {
     try {
-      const data = await call(`${BASE.openai}/images/generations`, key, { model, prompt, size });
+      const data = ref
+        ? await editCall(key, model, prompt, size, ref)
+        : await call(`${BASE.openai}/images/generations`, key, { model, prompt, size });
       const b64: string | undefined = data?.data?.[0]?.b64_json;
       if (!b64) throw new Error("OpenAI returned no image");
-      console.log(`image model: ${model}`);
+      console.log(`image model: ${model}${ref ? " (edit from reference)" : ""}`);
       return Buffer.from(b64, "base64");
     } catch (e) {
       lastError = e;
@@ -266,7 +313,7 @@ async function main() {
   }
   if (task === "image") {
     if (provider !== "openai") throw new Error("Images are made by openai");
-    writeFileSync("answer.png", await image(prompt, env));
+    writeFileSync("answer.png", await image(prompt, env, checkRefUrl(env.IMAGE_URL)));
     report(`Картинка готова: answer.png (в артефакте запуска).`);
     return;
   }
