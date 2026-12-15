@@ -23,6 +23,10 @@ on:
         description: "What to do"
         type: string
         required: false
+      image_url:
+        description: "image task only: https link to a reference picture; the render is edited from it"
+        type: string
+        required: false
   pull_request:
     paths:
       - scripts/ai-team.ts
@@ -57,6 +61,7 @@ jobs:
           TASK: ${{ inputs.task }}
           PROVIDER: ${{ inputs.provider }}
           PROMPT: ${{ inputs.prompt }}
+          IMAGE_URL: ${{ inputs.image_url }}
         run: node --experimental-strip-types --no-warnings scripts/ai-team.ts "$MODE"
       - uses: actions/upload-artifact@v4
         if: success() && inputs.mode == 'ask'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keyFor, modelFor, parseDecision, parseInput, readAgentOutput, redact, route } from "../scripts/ai-team";
+import { checkRefUrl, keyFor, modelFor, parseDecision, parseInput, readAgentOutput, redact, route } from "../scripts/ai-team";
 
 describe("AI team router", () => {
   it("follows Arut's split: Claude manages, Perplexity searches, Grok trades, OpenAI draws", () => {
@@ -62,5 +62,16 @@ describe("AI team router", () => {
     expect(() =>
       parseDecision(JSON.stringify({ state: "x", questions: { a: { type: "essay", instructions: "y" } } })),
     ).toThrow(/type must be/);
+  });
+});
+
+describe("checkRefUrl", () => {
+  it("accepts https, ignores empty, rejects others", () => {
+    expect(checkRefUrl(undefined)).toBeUndefined();
+    expect(checkRefUrl("  ")).toBeUndefined();
+    expect(checkRefUrl("https://raw.githubusercontent.com/a/b/main/x.jpg")).toBe("https://raw.githubusercontent.com/a/b/main/x.jpg");
+    expect(() => checkRefUrl("http://example.com/x.jpg")).toThrow(/https/);
+    expect(() => checkRefUrl("file:///etc/passwd")).toThrow(/https/);
+    expect(() => checkRefUrl("not a url")).toThrow(/valid URL/);
   });
 });
