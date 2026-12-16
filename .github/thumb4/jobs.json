@@ -1,14 +1,68 @@
 [
  {
-  "name": "h",
-  "size": "2048x1152",
-  "n": 2,
-  "prompt": "Wide cinematic 3D render for a premium crypto YouTube thumbnail. Absolutely no text, letters or numbers anywhere. Pure black studio background. A massive glossy gold Bitcoin coin on the right side, slightly tilted, cracking and sinking into a floor of dark glass, molten orange light (#FF6A00) leaking from the cracks. In front of it a dramatic 3D candlestick chart made of polished clear glass and glowing orange acrylic bars, falling steeply from the middle down to the lower right like a collapsing staircase, a thin glowing orange price line running through it. Cold electric-blue rim light from the left edge as the second accent; only orange and blue accents on black. Volumetric light beams, floating dust, shallow depth of field, octane render, luxurious and expensive, high contrast, ultra detailed. The upper-left 45% of the frame stays dark and empty for a headline."
+  "name": "p1",
+  "size": "1536x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Wide horizontal panel. Man stands waist-up in the LEFT third of the frame, arms crossed, calm confident smile, looking at the camera. The right two thirds is an empty dark wall. A small dashed orange arrow on the left side shows a soft light coming from 45 degrees."
  },
  {
-  "name": "v",
-  "size": "1152x2048",
+  "name": "p2",
+  "size": "1536x1024",
   "n": 1,
-  "prompt": "Tall vertical cinematic 3D render for a premium crypto Shorts cover. Absolutely no text, letters or numbers anywhere. Pure black studio background. Lower 60% of the frame: a massive glossy gold Bitcoin coin cracking and sinking into a floor of dark glass, molten orange light (#FF6A00) leaking from the cracks, and a 3D candlestick chart of polished clear glass and glowing orange acrylic bars falling steeply downward toward the coin like a collapsing staircase, thin glowing orange price line. Cold electric-blue rim light from the left as the second accent; only orange and blue accents on black. Volumetric light, floating dust, octane render, luxurious, expensive, high contrast. The top 38% of the frame stays dark and empty for a headline."
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Wide horizontal panel. Man waist-up in the LEFT third, one open palm raised at chest height as if explaining something, friendly look at the camera. Right two thirds empty dark wall."
+ },
+ {
+  "name": "p3",
+  "size": "1536x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Wide horizontal panel. Man sits at a desk in front of a monitor showing a dark trading terminal with orange candlestick chart, he turns his head over his shoulder and looks at the camera with a slight smile."
+ },
+ {
+  "name": "p4",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square panel. Head and shoulders portrait, centered, light warm smile, looking straight at camera, a lot of space above the cap."
+ },
+ {
+  "name": "p5",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square panel. Head and shoulders portrait, centered, serious calm confident expression, looking straight at camera."
+ },
+ {
+  "name": "p6",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square close-up panel. Big wide genuine smile, eyes slightly squinting with joy."
+ },
+ {
+  "name": "p7",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square close-up panel. Surprised: eyebrows raised, mouth slightly open, eyes normal size (not bulging), natural."
+ },
+ {
+  "name": "p8",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square close-up panel. Thinking: hand on chin, eyes looking up to the side."
+ },
+ {
+  "name": "p9",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square close-up panel. Pointing with index finger to the RIGHT side of the frame, looking at the camera."
+ },
+ {
+  "name": "p10",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square close-up panel. Pointing with index finger to the LEFT side of the frame, looking at the camera."
+ },
+ {
+  "name": "p11",
+  "size": "1024x1024",
+  "n": 1,
+  "prompt": "Clean comic book storyboard panel, bold black ink outlines, flat cel shading, limited palette: black, white, warm orange #FF6A00 and green #1DC978 accents. Character (same in every panel): a man around 35, shaved head under a black New York Yankees baseball cap, short thick black beard, clear-frame glasses, black t-shirt, tattooed forearms. Simple dark studio wall background. Absolutely no text, no letters, no numbers, no speech bubbles. Square close-up panel. Open palm pushed toward the camera in a 'stop' gesture, serious face."
  }
 ]
