@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keyFor, modelFor, parseInput, readAgentOutput, redact, route } from "../scripts/ai-team";
+import { checkRefUrl, keyFor, modelFor, parseDecision, parseInput, readAgentOutput, redact, route } from "../scripts/ai-team";
 
 describe("AI team router", () => {
   it("follows Arut's split: Claude manages, Perplexity searches, Grok trades, OpenAI draws", () => {
@@ -7,6 +7,7 @@ describe("AI team router", () => {
     expect(route("search")).toBe("perplexity");
     expect(route("trading")).toBe("grok");
     expect(route("image")).toBe("openai");
+    expect(route("decide")).toBe("typesafe");
   });
 
   it("reads the Grok key under the misspelled name too", () => {
@@ -50,5 +51,27 @@ describe("AI team router", () => {
     });
     expect(out).toBe("BTC up\n\nИсточники:\n- https://a.com");
     expect(readAgentOutput({})).toBe("");
+  });
+
+  it("accepts only well-formed TypeSafe decisions", () => {
+    const ok = JSON.stringify({ state: "BTC +5%", questions: { bull: { type: "noul", instructions: "Bullish" } } });
+    expect(parseDecision(ok).questions).toHaveProperty("bull");
+    expect(() => parseDecision("is it bullish?")).toThrow(/needs JSON/);
+    expect(() => parseDecision(JSON.stringify({ questions: {} }))).toThrow(/state/);
+    expect(() => parseDecision(JSON.stringify({ state: "x", questions: {} }))).toThrow(/1 to 100/);
+    expect(() =>
+      parseDecision(JSON.stringify({ state: "x", questions: { a: { type: "essay", instructions: "y" } } })),
+    ).toThrow(/type must be/);
+  });
+});
+
+describe("checkRefUrl", () => {
+  it("accepts https, ignores empty, rejects others", () => {
+    expect(checkRefUrl(undefined)).toBeUndefined();
+    expect(checkRefUrl("  ")).toBeUndefined();
+    expect(checkRefUrl("https://raw.githubusercontent.com/a/b/main/x.jpg")).toBe("https://raw.githubusercontent.com/a/b/main/x.jpg");
+    expect(() => checkRefUrl("http://example.com/x.jpg")).toThrow(/https/);
+    expect(() => checkRefUrl("file:///etc/passwd")).toThrow(/https/);
+    expect(() => checkRefUrl("not a url")).toThrow(/valid URL/);
   });
 });
