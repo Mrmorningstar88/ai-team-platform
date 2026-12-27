@@ -3,18 +3,20 @@
 // No real metrics are in this repo: scoring against real numbers happens elsewhere.
 import fs from 'node:fs';
 
-const KEY = process.env.OPENAI_API_KEY;
-const MODEL = process.env.CB_MODEL || process.env.OPENAI_MODEL || 'gpt-4.1-mini';
+const PROVIDER = process.env.CB_PROVIDER || 'grok'; // OpenAI credits ran out 2026-12-27
+const KEY = PROVIDER === 'grok' ? (process.env.XAI_API_KEY || process.env.XAI_API_KE) : process.env.OPENAI_API_KEY;
+const BASE = PROVIDER === 'grok' ? 'https://api.x.ai/v1' : 'https://api.openai.com/v1';
+const MODEL = process.env.CB_MODEL || (PROVIDER === 'grok' ? process.env.XAI_MODEL || 'grok-4.7' : process.env.OPENAI_MODEL || 'gpt-4.1-mini');
 const RUNS = Number(process.env.CB_RUNS || 2);
 const ONLY = process.env.CB_ONLY || 'all'; // all | reels | threads
-if (!KEY) throw new Error('OPENAI_API_KEY missing');
+if (!KEY) throw new Error(`${PROVIDER} key missing`);
 
 const dir = new URL('./data/', import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
 
 async function chat(messages, temperature = 0.9) {
   for (let i = 0; i < 4; i++) {
-    const r = await fetch('https://api.openai.com/v1/chat/completions', {
+    const r = await fetch(`${BASE}/chat/completions`, {
       method: 'POST',
       headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({ model: MODEL, messages, temperature, response_format: { type: 'json_object' } }),
@@ -24,11 +26,11 @@ async function chat(messages, temperature = 0.9) {
       return JSON.parse(j.choices[0].message.content);
     }
     const t = await r.text();
-    console.error('openai', r.status, t.slice(0, 200));
+    console.error(PROVIDER, r.status, t.slice(0, 200));
     if (r.status === 400) throw new Error(t.slice(0, 300));
     await new Promise((s) => setTimeout(s, 3000 * (i + 1)));
   }
-  throw new Error('openai failed');
+  throw new Error(`${PROVIDER} failed`);
 }
 
 async function buildPersonas() {

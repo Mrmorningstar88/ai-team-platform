@@ -22,6 +22,9 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_API_KE: ${{ secrets.XAI_API_KE }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}
         run: node crystal-ball/sim.mjs
       - uses: actions/upload-artifact@v4
         if: always()
