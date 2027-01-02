@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   check:
+    if: ${{ vars.ON_SERVER == '1' }}  # runs on our server only (deploy/ops); set repo variable ON_SERVER=1 to run on GitHub again
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
