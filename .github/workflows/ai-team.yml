@@ -37,6 +37,7 @@ concurrency:
   group: ai-team-${{ github.run_id }}
 jobs:
   run:
+    if: ${{ vars.ON_SERVER == '1' }}  # runs on our server only (deploy/ops); set repo variable ON_SERVER=1 to run on GitHub again
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
